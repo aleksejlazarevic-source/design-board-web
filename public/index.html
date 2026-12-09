@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Board</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/skills.css">
+<script>try{const t=localStorage.getItem('db-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark"></span><span class="word">Design <em>Board</em></span></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="saved" role="tab">Saved <span class="n" id="n-saved">0</span></button>
+    <button class="tab" data-tab="discover" role="tab">Discover <span class="n" id="n-queue">0</span></button>
+    <button class="tab" data-tab="snips" role="tab">Snips <span class="n" id="n-snips">0</span></button>
+  </nav>
+  <div class="top-actions">
+    <button class="ghost" id="btn-export" title="Download everything as a .zip (Markdown, JSON & images)">Export</button>
+    <button class="ghost" id="btn-skills" title="Saved style skills">Skills <span class="n" id="n-skills">0</span></button>
+    <button class="ghost icon" id="btn-theme" title="Light / dark" aria-label="Toggle theme"></button>
+  </div>
+</header>
+
+<main id="view-saved" class="view">
+  <section class="hero">
+    <h1>Paste a site you love.</h1>
+    <form id="paste-form" class="paste" autocomplete="off">
+      <input id="paste" type="text" spellcheck="false" placeholder="https://…" aria-label="Paste a link">
+      <kbd>Ctrl&nbsp;V</kbd>
+      <button type="submit" class="primary">Add</button>
+    </form>
+    <p class="hint">Paste anywhere on this page — it saves instantly, then grabs the screenshot, colours and fonts in the background.</p>
+    <p class="privacy-hint">Saved privately in your browser — no account needed.</p>
+  </section>
+  <section class="filters" id="filters" hidden>
+    <input id="search" type="search" placeholder="Search title, notes, tags, fonts…" aria-label="Search">
+    <div class="seg" id="seg">
+      <button data-f="all" class="on">All</button><button data-f="fav">★ Favourites</button><button data-f="light">Light</button><button data-f="dark">Dark</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="tagrow" id="tagrow"></div>
+    <button class="ghost" id="btn-select-skill" type="button">Select for skill</button>
+  </section>
+  <section id="grid" class="grid"></section>
+  <div id="empty" class="empty" hidden>
+    <div class="empty-art"></div>
+    <h2>Your board is empty</h2>
+    <p>Paste a link above, or open <b>Discover</b> and swipe through well-designed sites.</p>
+  </div>
+  <div id="skill-bar" class="skill-bar" hidden></div>
+</main>
+
+<main id="view-discover" class="view" hidden>
+  <div class="dv-head">
+    <div><h1>Discover</h1><p id="dv-sub" class="muted"></p></div>
+    <button class="ghost" id="btn-find">Find more sites</button>
+  </div>
+  <div class="stage">
+    <div id="deck" class="deck"></div>
+  </div>
+  <div class="controls" id="controls">
+    <button class="ctl undo" id="c-undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="ctl no" id="c-no" title="Skip (←)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="ctl star" id="c-star" title="Super like (↑)"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>
+    <button class="ctl yes" id="c-yes" title="Save (→)"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+  </div>
+  <p class="keys"><kbd>←</kbd> skip &nbsp; <kbd>→</kbd> save &nbsp; <kbd>↑</kbd> super like &nbsp; <kbd>Z</kbd> undo &nbsp; <kbd>S</kbd> snip</p>
+</main>
+
+<main id="view-snips" class="view" hidden>
+  <div class="dv-head">
+    <div><h1>Snips</h1><p class="muted">Details you’ve clipped from sites — logos, buttons, type — grouped into collections.</p></div>
+  </div>
+  <div id="snip-groups" class="snip-groups" hidden></div>
+  <div id="snips-empty" class="empty">
+    <div class="empty-art"></div>
+    <h2>No snips yet</h2>
+    <p>Click <b>View &amp; snip</b> on a saved site, or press <kbd>S</kbd> on Discover, and drag around something you like — a logo, a heading, a button. It stays in a collection even if you skip the rest of the site.</p>
+  </div>
+</main>
+
+<div id="live-overlay" class="live-overlay" hidden>
+  <div class="live-bar">
+    <div class="t" id="live-title"></div>
+    <button class="ghost" id="btn-live-snip" title="Snip a detail (S)">Snip</button>
+    <button class="ghost" id="btn-live-open">Open ↗</button>
+    <button class="ghost" id="btn-live-close">Close</button>
+  </div>
+  <div class="live-body" id="live-body"></div>
+</div>
+<aside id="drawer" class="drawer" hidden></aside>
+<aside id="skills-drawer" class="drawer" hidden></aside>
+<div id="skill-modal" class="skill-modal" hidden></div>
+<div id="scrim" class="scrim" hidden></div>
+<div id="toasts" class="toasts"></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

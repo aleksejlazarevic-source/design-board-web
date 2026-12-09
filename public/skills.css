@@ -229,4 +229,106 @@
   .skill-modal-card { padding: 18px 16px 20px; border-radius: 18px; }
   .skill-modal-card h2, .skills-head h2 { font-size: 28px; }
   #skill-bar .primary { margin-left: 0; }
+  #skill-bar .skill-create-actions { margin-left: 0; }
+}
+
+/* Optional BYOK Gemini key. The key never leaves the browser except for the visitor's own call to Google. */
+#skill-bar .gemini-key-panel {
+  flex-basis: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface2) 82%, var(--surface));
+  padding: 0;
+}
+#skill-bar .gemini-key-panel summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+}
+#skill-bar .gemini-key-panel summary::-webkit-details-marker { display: none; }
+#skill-bar .gemini-key-panel summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 1em;
+  color: var(--muted);
+  font-size: 11px;
+}
+#skill-bar .gemini-key-panel[open] summary::before { content: '▾'; }
+.gemini-key-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 0 12px 12px;
+}
+#gemini-key-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font: inherit;
+  outline: 0;
+}
+#gemini-key-input:focus { border-color: var(--ink); }
+#gemini-key-input::placeholder { color: var(--muted); font-weight: 400; }
+.gemini-key-persist {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.gemini-key-persist input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.gemini-key-note, .gemini-key-state {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.gemini-key-state.has-key { color: var(--yes); }
+#skill-bar .skill-create-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#skill-bar .skill-create-actions .primary { margin-left: 0; }
+#skill-bar .skill-create-actions .btn:disabled,
+#skill-bar .skill-create-actions .primary:disabled {
+  opacity: .38;
+  cursor: default;
+  transform: none;
+}
+#skill-modal .skill-download,
+#skills-drawer .skill-download,
+#skill-modal .skill-fallback {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-weight: 650;
+}
+#skill-modal .skill-download:hover,
+#skills-drawer .skill-download:hover,
+#skill-modal .skill-fallback:hover { transform: translateY(-1px); }
+.skill-local-hint {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.skills-list .skill-local-hint { margin: 0; padding: 8px 22px 22px; }
+.skill-badge.gemini {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  color: var(--accent);
 }
