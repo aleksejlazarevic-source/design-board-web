@@ -411,7 +411,7 @@ test('dev server binds port 0 and serves static files', async () => {
     });
     assert.equal(traversal, 403);
 
-    const missingApi = await fetch(`${srv.url}/api/discover`);
+    const missingApi = await fetch(`${srv.url}/api/does-not-exist`);
     assert.equal(missingApi.status, 404);
     const image = await fetch(`${srv.url}/api/image?url=https%3A%2F%2Fexample.com%2Fa.png`);
     assert.equal(image.status, 201);
