@@ -2,8 +2,23 @@ import { openStore } from './store.js';
 import { createClientApi } from './client-api.js';
 import { initSnip, loadSnips, startSnipForCurrent, handleSnipKey, isSnipping, openShotOverlay, closeShotOverlay, stopSnip } from './snip.js';
 import { initSkills } from './skills.js';
+import { initTips } from './tips.js';
 
 const $ = (s, r = document) => r.querySelector(s);
+function overlayOpen() {
+  const open = (sel) => { const el = $(sel); return !!el && !el.hidden; };
+  return open('#drawer') || open('#skills-drawer') || open('#skill-modal') || open('#live-overlay') || isSnipping();
+}
+const tips = initTips({ isObscured: overlayOpen });
+{
+  const hideTips = () => { if (overlayOpen()) tips.hide(); };
+  const tipWatch = new MutationObserver(hideTips);
+  for (const id of ['drawer', 'skills-drawer', 'skill-modal', 'live-overlay']) {
+    const node = document.getElementById(id);
+    if (node) tipWatch.observe(node, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  tipWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let api = async () => { throw new Error('Board storage is unavailable'); };
 let downloadSnip = async () => {};
@@ -36,6 +51,10 @@ let skills = {
 function applyThemeIcon() { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; $('#btn-theme').innerHTML = dark ? SUN : MOON; }
 $('#btn-theme').onclick = () => { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; const t = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('db-theme', t); } catch {} applyThemeIcon(); };
 applyThemeIcon();
+$('#btn-tips').onclick = () => {
+  if (tips.isVisible() && tips.getCurrentTab() === S.tab) tips.hide();
+  else tips.showForTab(S.tab, { force: true });
+};
 
 // ---------- toasts ----------
 function toast(html, ms = 3600, action) {
@@ -56,6 +75,7 @@ function setTab(t) {
   else if (t === 'snips') loadSnips();
   else loadItems();
   try { location.hash = t; } catch {}
+  requestAnimationFrame(() => tips.showForTab(t));
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 
@@ -119,7 +139,9 @@ function syncCardSelection() {
 }
 function renderBoard() {
   const has = S.items.length > 0;
-  $('#filters').hidden = !has; $('#empty').hidden = has;
+  const filters = $('#filters');
+  const filtersWereHidden = filters.hidden;
+  filters.hidden = !has; $('#empty').hidden = has;
   const fams = {}; S.items.forEach(i => i.families.forEach(f => { if (f !== 'neutral') fams[f] = (fams[f] || 0) + 1; }));
   $('#dots').innerHTML = Object.keys(FAMCOL).filter(f => fams[f]).map(f => `<button class="dot ${S.fam === f ? 'on' : ''}" data-fam="${f}" title="${f} (${fams[f]})" style="background:${FAMCOL[f]}"></button>`).join('');
   const tags = {}; S.items.forEach(i => i.tags.forEach(t => tags[t] = (tags[t] || 0) + 1));
@@ -133,6 +155,7 @@ function renderBoard() {
     lastGridSig = nextSig;
   }
   if (S.drawerId) { const it = S.items.find(i => i.id === S.drawerId); if (it && ($('#drawer').dataset.sig !== sig(it))) openDrawer(it.id, true); }
+  if (filters.hidden !== filtersWereHidden) tips.reposition();
 }
 const sig = i => [i.enrich, i.shot, i.palette.length, i.favourite].join('|');
 $('#grid').addEventListener('click', e => {
@@ -219,6 +242,7 @@ function openDrawer(id, keepScroll) {
       <div class="btnrow"><button class="btn solid" data-a="visit">Open site ↗</button><button class="btn" data-a="shot">View &amp; snip</button><button class="btn" data-a="${i.favourite ? 'unstar' : 'star'}">${i.favourite ? '★ Favourited' : '☆ Favourite'}</button><button class="btn" data-a="retry">Re-capture</button><button class="btn danger" data-a="del">Delete</button></div>
     </div>`;
   d.hidden = false; $('#scrim').hidden = false; d.scrollTop = prev;
+  tips.hide();
   d.onclick = async e => {
     const t = e.target.closest('[data-a],[data-hex],[data-rm]'); if (!t) return;
     if (t.dataset.a === 'close') closeDrawer();
@@ -281,7 +305,11 @@ async function refreshDeck() {
 }
 function updateSub() {
   const f = S.counts.finder || {}; const n = S.counts.queued || 0;
-  $('#dv-sub').textContent = f.running ? `${n} in the queue · looking for more sites…` : `${n} sites waiting${f.finishedAt ? ' · refilled ' + ago(f.finishedAt) : ''}`;
+  const next = f.running ? `${n} in the queue · looking for more sites…` : `${n} sites waiting${f.finishedAt ? ' · refilled ' + ago(f.finishedAt) : ''}`;
+  const el = $('#dv-sub');
+  if (el.textContent === next) return;
+  el.textContent = next;
+  tips.reposition();
 }
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
 
@@ -409,6 +437,7 @@ $('#snip-groups').addEventListener('click', () => { if (skills.isSkillsDrawerOpe
 $('#btn-skills').onclick = () => {
   $('#drawer').hidden = true; S.drawerId = null; $('#scrim').hidden = true;
   skills.openSkillsDrawer();
+  tips.hide();
 };
 
 let storageReady = false;
@@ -430,6 +459,9 @@ if (storageReady) {
   });
   skills.checkActiveJob();
   const initial = (location.hash || '').replace('#', '');
-  loadItems().then(() => { if (initial === 'discover' || initial === 'snips') setTab(initial); });
+  loadItems().then(() => {
+    if (initial === 'discover' || initial === 'snips') setTab(initial);
+    else requestAnimationFrame(() => tips.showForTab(S.tab));
+  });
   refreshCounts();
 }
