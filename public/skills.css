@@ -1,0 +1,232 @@
+/* Skill bar, preview modal, and saved-skills drawer.
+   Colors come from app.css tokens so light and dark (data-theme and prefers-color-scheme) stay in step. */
+
+#skill-bar[hidden],
+#skill-modal[hidden],
+#skills-drawer[hidden] { display: none !important; }
+
+#skill-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(920px, calc(100vw - 32px));
+  z-index: 35;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(14px);
+}
+#skill-bar .skill-count {
+  font-weight: 650;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+  min-width: 6.5em;
+}
+#skill-bar .btn,
+#skill-modal .btn,
+#skills-drawer .btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+#skill-bar .btn:hover,
+#skill-modal .btn:hover,
+#skills-drawer .btn:hover { border-color: var(--ink); }
+#skill-bar .btn.ghost,
+#skill-modal .btn.ghost,
+#skills-drawer .btn.ghost { background: transparent; }
+#skills-drawer .ghost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 550;
+}
+#skill-bar .primary,
+#skill-modal .btn.solid,
+#skills-drawer .btn.solid {
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+#skill-modal .btn.danger,
+#skills-drawer .btn.danger { color: var(--no); }
+#skill-modal .skill-install,
+#skills-drawer .skill-install {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-weight: 650;
+}
+#skill-modal .skill-install:hover,
+#skills-drawer .skill-install:hover { transform: translateY(-1px); }
+#skill-bar .primary { margin-left: auto; }
+#skill-bar .primary:hover,
+#skill-modal .btn.solid:hover { transform: translateY(-1px); }
+#skill-bar .primary:disabled,
+#skill-bar .primary:disabled:hover {
+  opacity: .38;
+  cursor: default;
+  transform: none;
+}
+#skill-bar .skill-warn {
+  flex-basis: 100%;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--star) 72%, var(--ink));
+}
+#skill-bar .skill-warn.hard { color: var(--no); }
+#skill-bar input[type="text"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font: inherit;
+  outline: 0;
+}
+#skill-bar input[type="text"]:focus { border-color: var(--ink); }
+#skill-bar input[type="text"]::placeholder { color: var(--muted); font-weight: 400; }
+#skill-bar .skill-snips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink);
+}
+#skill-bar .skill-snips input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+
+#skill-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: rgba(10, 10, 8, .45);
+}
+.skill-modal-card {
+  width: min(720px, 100%);
+  max-height: min(88vh, 900px);
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  padding: 22px 26px 26px;
+}
+.skill-modal-card h2,
+.skills-head h2 {
+  font: 400 34px/1.05 var(--serif);
+  margin: 0;
+  letter-spacing: -.015em;
+}
+.skill-status-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.skill-status { margin: 0; font-weight: 550; }
+.skill-error { margin: 16px 0 0; color: var(--no); white-space: pre-wrap; }
+.skill-coverage { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+.skill-slug {
+  margin: 6px 0 0;
+  font: 400 12px/1.4 var(--mono);
+  color: var(--muted);
+  word-break: break-all;
+}
+.skill-spin {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: skill-rot .8s linear infinite;
+}
+@keyframes skill-rot { to { transform: rotate(360deg); } }
+.skill-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.skill-md {
+  margin: 16px 0 0;
+  font: 12.5px/1.55 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--surface2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  max-height: 360px;
+  overflow: auto;
+}
+.skill-badge {
+  font: 600 11px var(--sans);
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex: none;
+}
+.skill-badge.draft { background: var(--surface2); color: var(--muted); }
+.skill-badge.installed { background: color-mix(in srgb, var(--yes) 18%, var(--surface)); color: var(--yes); }
+.skill-modal-card .skill-badge { display: inline-flex; margin-top: 12px; }
+
+#skills-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(560px, 100vw);
+  z-index: 50;
+  background: var(--bg);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  overflow: auto;
+}
+.skills-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.skills-empty { margin: 0; padding: 28px 22px 40px; color: var(--muted); }
+.skill-row { padding: 16px 22px 18px; border-bottom: 1px solid var(--line); }
+.skill-row-top { display: flex; align-items: center; gap: 10px; }
+.skill-row h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -.01em;
+  min-width: 0;
+}
+.skill-preview { margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .skill-modal-card { padding: 18px 16px 20px; border-radius: 18px; }
+  .skill-modal-card h2, .skills-head h2 { font-size: 28px; }
+  #skill-bar .primary { margin-left: 0; }
+}
