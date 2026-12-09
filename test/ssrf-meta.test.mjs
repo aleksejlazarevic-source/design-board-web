@@ -252,6 +252,49 @@ test('safeFetch talks to a local server through pinned lookup', async () => {
   }
 });
 
+test('compressed wire overflow honors truncateOnMaxBytes', async () => {
+  const raw = Buffer.alloc(2048);
+  for (let i = 0; i < raw.length; i++) raw[i] = (i * 37 + 11) & 0xff;
+  const gzip = zlib.gzipSync(raw, { level: zlib.constants.Z_NO_COMPRESSION });
+  const maxBytes = 128;
+  assert.ok(gzip.length > maxBytes, `wire ${gzip.length} should exceed ${maxBytes}`);
+
+  const server = await listen((req, res) => {
+    req.on('error', () => {});
+    res.setHeader('Content-Type', 'image/jpeg');
+    res.setHeader('Content-Encoding', 'gzip');
+    res.end(gzip);
+  });
+  const { port } = server.address();
+  const guards = testGuards(port);
+  const base = `http://public.test:${port}/jpeg`;
+  const errors = [];
+  const onUncaught = (err) => errors.push(err);
+  process.on('uncaughtException', onUncaught);
+  try {
+    await assert.rejects(
+      () => safeFetch(base, { ...guards, timeoutMs: 2000, maxBytes, truncateOnMaxBytes: false }),
+      (err) => err.code === 'EMAXBYTES',
+    );
+
+    const truncated = await safeFetch(base, {
+      ...guards,
+      timeoutMs: 2000,
+      maxBytes,
+      truncateOnMaxBytes: true,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    assert.equal(truncated.truncated, true);
+    assert.ok(truncated.buffer.length <= maxBytes);
+    assert.deepEqual(errors, []);
+  } finally {
+    process.off('uncaughtException', onUncaught);
+    server.closeAllConnections?.();
+    server.close();
+    await once(server, 'close');
+  }
+});
+
 test('checkSameOrigin blocks headerless, null origin, and cross-site requests', () => {
   const req = (headers) => ({ headers });
   assert.equal(checkSameOrigin(req({ host: 'board.test', 'x-board': '1' }), { requireHeader: true }).ok, true);
