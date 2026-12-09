@@ -99,6 +99,7 @@ class Cdp {
     this.nextId = 0;
     this.pending = new Map();
     this.errors = [];
+    this.networkLog = [];
     ws.addEventListener('message', (ev) => {
       let msg;
       try { msg = JSON.parse(asText(ev.data)); } catch { return; }
@@ -115,7 +116,10 @@ class Cdp {
         const details = msg.params?.exceptionDetails || {};
         this.errors.push(details.exception?.description || details.text || 'exception');
       } else if (msg.method === 'Log.entryAdded' && msg.params?.entry?.level === 'error') {
-        this.errors.push(msg.params.entry.text || 'log error');
+        const entry = msg.params.entry;
+        const text = entry.text || 'log error';
+        if (entry.source === 'network') this.networkLog.push(text);
+        else this.errors.push(text);
       }
     });
     ws.addEventListener('close', () => {
@@ -182,6 +186,8 @@ class Cdp {
   }
 
   consoleErrors() { return [...this.errors]; }
+
+  networkErrors() { return [...this.networkLog]; }
 
   async close() {
     try { this.ws.close(); } catch { /* socket already closed */ }

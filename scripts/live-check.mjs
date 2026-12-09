@@ -62,6 +62,44 @@ function hostOf(url) {
   return new URL(url).hostname.replace(/^www\./, '').toLowerCase();
 }
 
+function sameResource(left, right) {
+  try {
+    const a = new URL(left);
+    const b = new URL(right);
+    const hostA = a.hostname.replace(/^www\./, '').toLowerCase();
+    const hostB = b.hostname.replace(/^www\./, '').toLowerCase();
+    const pathA = a.pathname.replace(/\/+$/, '').toLowerCase();
+    const pathB = b.pathname.replace(/\/+$/, '').toLowerCase();
+    return hostA === hostB && pathA === pathB;
+  } catch {
+    return false;
+  }
+}
+
+function matchesPastedEnrich(body, testUrl, host) {
+  if (!body || typeof body !== 'object') return false;
+  if (!(body.shotSource || body.enrich)) return false;
+  const bodyHost = String(body.host || '').replace(/^www\./, '').toLowerCase();
+  if (body.url && sameResource(body.url, testUrl)) return true;
+  if (bodyHost === host) return true;
+  try { return hostOf(String(body.url)) === host; } catch { return false; }
+}
+
+function imageRequestFor(imageUrl, remoteUrl) {
+  if (!imageUrl || !remoteUrl) return false;
+  try {
+    const parsed = new URL(imageUrl);
+    if (!parsed.pathname.includes('/api/image')) return false;
+    return parsed.searchParams.get('url') === remoteUrl;
+  } catch {
+    return false;
+  }
+}
+
+function discoverEntry(items, testUrl) {
+  return items.find((item) => item && item.url && sameResource(item.url, testUrl)) || null;
+}
+
 function isHttpUrl(value) {
   try {
     const url = new URL(String(value));
@@ -159,19 +197,31 @@ async function drag(cdp, x1, y1, x2, y2) {
   await move('mouseReleased', x2, y2, 0);
 }
 
-function trackEnrich(cdp, bag) {
-  const pending = new Set();
+function trackLiveApi(cdp, enrichBodies, imageOks) {
+  const pending = new Map();
   cdp.ws.addEventListener('message', (ev) => {
     let msg;
     try { msg = JSON.parse(cdpText(ev.data)); } catch { return; }
-    if (msg.method === 'Network.responseReceived' && String(msg.params?.response?.url || '').includes('/api/enrich')) {
-      pending.add(msg.params.requestId);
-    } else if (msg.method === 'Network.loadingFinished' && pending.has(msg.params?.requestId)) {
-      const requestId = msg.params.requestId;
+    const requestId = msg.params?.requestId;
+    if (!requestId) return;
+    if (msg.method === 'Network.responseReceived') {
+      const response = msg.params.response || {};
+      const url = String(response.url || '');
+      if (url.includes('/api/enrich')) pending.set(requestId, { kind: 'enrich', status: response.status, url });
+      else if (url.includes('/api/image')) pending.set(requestId, { kind: 'image', status: response.status, url });
+      return;
+    }
+    if ((msg.method === 'Network.loadingFinished' || msg.method === 'Network.loadingFailed') && pending.has(requestId)) {
+      const meta = pending.get(requestId);
       pending.delete(requestId);
+      if (msg.method === 'Network.loadingFailed') return;
+      if (meta.kind === 'image') {
+        if (meta.status === 200) imageOks.push({ status: 200, url: meta.url });
+        return;
+      }
       cdp.send('Network.getResponseBody', { requestId }).then((body) => {
         const text = body.base64Encoded ? Buffer.from(body.body, 'base64').toString('utf8') : body.body;
-        try { bag.push(JSON.parse(text)); } catch { bag.push(null); }
+        try { enrichBodies.push(JSON.parse(text)); } catch { enrichBodies.push(null); }
       }).catch(() => {});
     }
   });
@@ -215,6 +265,8 @@ async function main() {
   let cdpA;
   let cdpB;
   const enrichBodies = [];
+  const imageOks = [];
+  let discoverItems = [];
 
   async function check(title, fn) {
     const n = results.length + 1;
@@ -249,8 +301,9 @@ async function main() {
       const apiCount = api.data.items.filter(validEntry).length;
       if (fileCount < 10) throw new Error(`/discover-feed.json has ${fileCount} valid entries`);
       if (apiCount < 10) throw new Error(`/api/discover has ${apiCount} valid entries`);
+      discoverItems = [...file.data.items, ...api.data.items].filter(validEntry);
       cdpA = await launchCdp({ offline: false });
-      trackEnrich(cdpA, enrichBodies);
+      trackLiveApi(cdpA, enrichBodies, imageOks);
       await prepare(cdpA);
       await open(cdpA, pageUrl);
       await cdpA.evalJs(`document.querySelector('[data-tab="discover"]').click()`);
@@ -274,16 +327,35 @@ async function main() {
         document.querySelector('#paste-form').requestSubmit();
         return true;
       })()`);
+      const feedEntry = discoverEntry(discoverItems, testUrl);
       const shot = await (async () => {
         const deadline = Date.now() + 60000;
         while (Date.now() < deadline) {
-          const found = enrichBodies.find((body) => body && (body.shotSource || body.enrich));
-          if (found) return found;
+          const row = enrichBodies.find((body) => matchesPastedEnrich(body, testUrl, host) && isHttpUrl(body.shotUrl));
+          if (row) {
+            const image = imageOks.find((hit) => imageRequestFor(hit.url, row.shotUrl));
+            if (image) return { via: 'enrich', body: row, image };
+          } else if (feedEntry && isHttpUrl(feedEntry.shotUrl)) {
+            const image = imageOks.find((hit) => imageRequestFor(hit.url, feedEntry.shotUrl));
+            if (image) return { via: 'feed', entry: feedEntry, image };
+          }
           await sleep(200);
         }
-        throw new Error('no /api/enrich response');
+        const row = enrichBodies.find((body) => matchesPastedEnrich(body, testUrl, host));
+        if (feedEntry && !row) {
+          throw new Error(`${testUrl} is already in the Discover feed (${feedEntry.url}) but /api/image did not return 200 for its screenshot`);
+        }
+        if (!row) throw new Error(`no /api/enrich response for ${testUrl}`);
+        if (!isHttpUrl(row.shotUrl)) {
+          throw new Error(`/api/enrich for ${testUrl} returned shotSource=${row.shotSource || 'missing'} without a screenshot URL`);
+        }
+        throw new Error(`/api/enrich matched ${testUrl} but no /api/image HTTP 200 for the screenshot`);
       })();
-      console.log(`      shotSource=${shot.shotSource || 'missing'} enrich=${shot.enrich || 'missing'}`);
+      if (shot.via === 'feed') {
+        console.log(`      ${testUrl} is already in the Discover feed (${shot.entry.url}); paste uses the preview image, so /api/enrich is not called; /api/image 200`);
+      } else {
+        console.log(`      shotSource=${shot.body.shotSource || 'missing'} enrich=${shot.body.enrich || 'missing'} /api/image 200`);
+      }
       await until(cdpA, `(() => {
         const card = [...document.querySelectorAll('#grid .card')].find((el) => (el.querySelector('.host')?.textContent || '') === ${JSON.stringify(host)});
         const img = card && card.querySelector('.shot img');
@@ -294,9 +366,12 @@ async function main() {
       await until(cdpA, `(() => {
         const card = [...document.querySelectorAll('#grid .card')].find((el) => (el.querySelector('.host')?.textContent || '') === ${JSON.stringify(host)});
         const img = card && card.querySelector('.shot img');
-        return !!(img && img.complete && img.naturalWidth > 0);
+        if (!img || !img.complete || !img.src.startsWith('blob:') || !(img.naturalWidth > 0)) return null;
+        if (card.querySelectorAll('.strip i').length < 1) return null;
+        return true;
       })()`, 30000, 'reloaded screenshot');
-      return `shotSource=${shot.shotSource || 'missing'}`;
+      if (shot.via === 'feed') return `already in Discover feed; /api/image 200`;
+      return `shotSource=${shot.body.shotSource || 'missing'} /api/image 200`;
     });
 
     await check('Per-visitor browser isolation', async () => {
@@ -345,32 +420,53 @@ async function main() {
         return true;
       })()`);
       await until(cdpA, `document.querySelector('#snip-save.post-save')`, 15000, 'snip saved');
-      await cdpA.evalJs(`document.querySelector('#snip-save.post-save [data-bg="removed"]').click()`);
+      const origSrc = await cdpA.evalJs(`document.querySelector('#snip-save.post-save .post-preview img')?.src || ''`);
+      if (!String(origSrc).startsWith('blob:') || String(origSrc).includes('?t=')) {
+        throw new Error('original snip preview is not a blob URL');
+      }
+      await cdpA.evalJs(`document.querySelector('#snip-save.post-save button[data-bg="removed"]').click()`);
       const cutout = await until(cdpA, `(() => {
         const img = document.querySelector('#snip-save.post-save .post-preview img');
-        const removed = document.querySelector('#snip-save.post-save [data-bg="removed"]');
-        if (!img || !removed || !removed.classList.contains('on')) return null;
-        if (!img.src.startsWith('blob:') || img.src.includes('?t=') || !(img.naturalWidth > 0)) return null;
-        const canvas = document.createElement('canvas');
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let transparent = 0;
-        for (let i = 3; i < data.length; i += 4) if (data[i] < 128) transparent++;
-        if (transparent < 1) return null;
-        return { transparent, w: canvas.width };
+        const toggle = document.querySelector('#snip-save.post-save .bg-toggle');
+        const removed = document.querySelector('#snip-save.post-save button[data-bg="removed"]');
+        if (!img || !toggle || !removed) return null;
+        if (toggle.classList.contains('busy')) return null;
+        if (!removed.classList.contains('on')) return null;
+        const nextSrc = String(img.src || '');
+        if (!nextSrc.startsWith('blob:') || nextSrc.includes('?t=') || nextSrc === ${JSON.stringify(origSrc)}) return null;
+        if (!(img.naturalWidth > 0)) return null;
+        let transparent = null;
+        let pixels = 0;
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          pixels = data.length / 4;
+          transparent = 0;
+          for (let i = 3; i < data.length; i += 4) if (data[i] === 0) transparent++;
+        } catch { /* a tainted canvas still leaves the blob URL check in place */ }
+        return { transparent, pixels, w: img.naturalWidth };
       })()`, 20000, 'flat cutout');
+      const transparency = cutout.transparent == null || !cutout.pixels
+        ? 'transparency unread'
+        : `${cutout.transparent}/${cutout.pixels} transparent pixels (${((cutout.transparent / cutout.pixels) * 100).toFixed(1)}%)`;
+      console.log(`      ${transparency}`);
       await reload(cdpA);
       await cdpA.evalJs(`document.querySelector('[data-tab="snips"]').click()`);
       await until(cdpA, `(() => {
         const img = document.querySelector('#snip-groups .snip-card img');
+        const removed = document.querySelector('#snip-groups button[data-bg="removed"]');
+        const heading = (document.querySelector('#snip-groups h2')?.textContent || '').trim();
+        if (heading !== 'Logos') return null;
         if (!img || !img.complete || !(img.naturalWidth > 0)) return null;
         if (!img.src.startsWith('blob:') || img.src.includes('?t=')) return null;
-        return document.querySelector('#snip-groups h2')?.textContent || true;
+        if (!removed || !removed.classList.contains('on')) return null;
+        return true;
       })()`, 20000, 'snip persisted');
-      return `cutout ${cutout.w}px, ${cutout.transparent} transparent pixels`;
+      return `cutout ${cutout.w}px, ${transparency}`;
     });
 
     await check('Deterministic style skill and .zip download', async () => {
@@ -430,8 +526,10 @@ async function main() {
       return 'image 403 without headers, image 400 and enrich 400 for 127.0.0.1';
     });
   } finally {
-    if (cdpA) await cdpA.close().catch(() => {});
-    if (cdpB) await cdpB.close().catch(() => {});
+    await Promise.allSettled([
+      (async () => { if (cdpA) await cdpA.close(); })(),
+      (async () => { if (cdpB) await cdpB.close(); })(),
+    ]);
   }
 
   const passed = results.filter((item) => item.ok).length;

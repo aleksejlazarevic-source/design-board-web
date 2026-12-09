@@ -460,6 +460,8 @@ test('visitor flows across two isolated Chromium profiles', { timeout: 180_000 }
       const img = document.querySelector('.live-body .shotfull img.shot-overlay-img');
       return !!(img && img.complete && img.naturalWidth > 0);
     })()`, 10000, 'shot overlay');
+    const overflowY = await cdpA.evalJs(`getComputedStyle(document.querySelector('.live-body .shotfull')).overflowY`);
+    assert.ok(overflowY === 'auto' || overflowY === 'scroll', `shot overlay overflowY is ${overflowY}`);
     await cdpA.evalJs(`document.querySelector('#btn-live-snip').click()`);
     await until(cdpA, `document.querySelector('#snip-layer')`, 5000, 'snip layer');
     const shot = await rect(cdpA, '.shot-overlay-img');
@@ -577,6 +579,33 @@ test('visitor flows across two isolated Chromium profiles', { timeout: 180_000 }
     assert.match(await cdpA.evalJs('window.__gemini || ""'), /generativelanguage\.googleapis\.com/);
     await cdpA.evalJs(`document.querySelector('#skill-modal .skill-fallback').click()`);
     await until(cdpA, `document.querySelector('#skill-modal')?.dataset.view === 'done' && (document.querySelector('#skill-modal .skill-badge')?.textContent || '') === 'Free draft'`, 15000, 'deterministic fallback');
+    assert.equal(await cdpA.evalJs(`sessionStorage.getItem('design-board-gemini-key')`), GEMINI_KEY);
+
+    downloadCount = await cdpA.evalJs('window.__downloads.length');
+    await cdpA.evalJs(`document.querySelector('#btn-export').click()`);
+    await until(cdpA, `window.__downloads.length > ${downloadCount}`, 8000, 'board export');
+    const boardZip = await cdpA.evalJs(`window.__downloads[${downloadCount}]`);
+    assert.match(boardZip.name, /^design-board-\d{4}-\d{2}-\d{2}\.zip$/);
+    const boardFiles = readStoredZip(boardZip.base64);
+    assert.ok(boardFiles.has('design-board.md'));
+    assert.ok(boardFiles.has('design-board.json'));
+    const boardMd = boardFiles.get('design-board.md').toString('utf8');
+    const boardJson = boardFiles.get('design-board.json').toString('utf8');
+    assert.equal(boardMd.includes(GEMINI_KEY), false);
+    assert.equal(boardJson.includes(GEMINI_KEY), false);
+    assert.equal(boardMd.includes('design-board-gemini-key'), false);
+    assert.equal(boardJson.includes('design-board-gemini-key'), false);
+    const board = JSON.parse(boardJson);
+    assert.ok(board.sites.some((site) => String(site.url || '').startsWith(PASTE_URL)), JSON.stringify(board.sites.map((site) => site.url)));
+    assert.ok(board.snips.length >= 1);
+    const shots = [...boardFiles.keys()].filter((name) => name.startsWith('shots/'));
+    const snips = [...boardFiles.keys()].filter((name) => name.startsWith('snips/') && name.endsWith('.png'));
+    assert.ok(shots.length >= 1, shots.join(','));
+    assert.ok(snips.length >= 1, snips.join(','));
+    for (const name of [...shots, ...snips]) {
+      assert.equal(boardFiles.get(name)[0], 0x89, name);
+    }
+
     const cleared = await cdpA.evalJs(`(() => {
       document.querySelector('#btn-gemini-clear').click();
       return {
@@ -590,28 +619,6 @@ test('visitor flows across two isolated Chromium profiles', { timeout: 180_000 }
     assert.equal(cleared.local, null);
     assert.equal(cleared.hidden, true);
     assert.match(cleared.state, /No key saved/);
-
-    downloadCount = await cdpA.evalJs('window.__downloads.length');
-    await cdpA.evalJs(`document.querySelector('#btn-export').click()`);
-    await until(cdpA, `window.__downloads.length > ${downloadCount}`, 8000, 'board export');
-    const boardZip = await cdpA.evalJs(`window.__downloads[${downloadCount}]`);
-    assert.match(boardZip.name, /^design-board-\d{4}-\d{2}-\d{2}\.zip$/);
-    const boardFiles = readStoredZip(boardZip.base64);
-    assert.ok(boardFiles.has('design-board.md'));
-    assert.ok(boardFiles.has('design-board.json'));
-    const boardJson = boardFiles.get('design-board.json').toString('utf8');
-    assert.equal(boardJson.includes(GEMINI_KEY), false);
-    assert.equal(boardJson.includes('design-board-gemini-key'), false);
-    const board = JSON.parse(boardJson);
-    assert.ok(board.sites.some((site) => String(site.url || '').startsWith(PASTE_URL)), JSON.stringify(board.sites.map((site) => site.url)));
-    assert.ok(board.snips.length >= 1);
-    const shots = [...boardFiles.keys()].filter((name) => name.startsWith('shots/'));
-    const snips = [...boardFiles.keys()].filter((name) => name.startsWith('snips/') && name.endsWith('.png'));
-    assert.ok(shots.length >= 1, shots.join(','));
-    assert.ok(snips.length >= 1, snips.join(','));
-    for (const name of [...shots, ...snips]) {
-      assert.equal(boardFiles.get(name)[0], 0x89, name);
-    }
 
     const toggled = await cdpA.evalJs(`(() => {
       document.querySelector('#btn-theme').click();
@@ -634,18 +641,24 @@ test('visitor flows across two isolated Chromium profiles', { timeout: 180_000 }
     assert.deepEqual(externalB, []);
     assert.deepEqual(await cdpA.evalJs('window.__unhandled'), []);
     assert.deepEqual(await cdpB.evalJs('window.__unhandled'), []);
-    assert.deepEqual(cdpA.consoleErrors(), []);
-    assert.deepEqual(cdpB.consoleErrors(), []);
+    assert.equal(cdpA.consoleErrors().length, 0);
+    assert.equal(cdpA.networkErrors().length, 0);
+    assert.equal(cdpB.consoleErrors().length, 0);
+    assert.equal(cdpB.networkErrors().length, 0);
   } catch (err) {
     const notes = [];
     if (cdpA) notes.push(`A console: ${JSON.stringify(cdpA.consoleErrors())}`);
+    if (cdpA) notes.push(`A network: ${JSON.stringify(cdpA.networkErrors())}`);
     if (cdpB) notes.push(`B console: ${JSON.stringify(cdpB.consoleErrors())}`);
+    if (cdpB) notes.push(`B network: ${JSON.stringify(cdpB.networkErrors())}`);
     if (externalA.length) notes.push(`A external: ${externalA.join(' | ')}`);
     err.message += notes.length ? `\n${notes.join('\n')}` : '';
     throw err;
   } finally {
-    if (cdpA) await cdpA.close();
-    if (cdpB) await cdpB.close();
-    if (srv) await srv.close();
+    await Promise.allSettled([
+      (async () => { if (cdpA) await cdpA.close(); })(),
+      (async () => { if (cdpB) await cdpB.close(); })(),
+      (async () => { if (srv) await srv.close(); })(),
+    ]);
   }
 });
