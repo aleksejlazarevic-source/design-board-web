@@ -209,3 +209,21 @@ body.snipping{user-select:none}
 .bg-toggle.compact .seg-opt{padding:5px 10px;font-size:11.5px}
 .snip-meta .snip-dl{margin-top:10px;width:100%;padding:7px 12px;font-size:12px;border-radius:999px}
 .snip-save.post-save .bg-toggle{flex:1 1 100%;margin:6px 0 4px}
+
+/* Screenshot overlay scrolls a 1440×900 capture inside #live-body. */
+.live-body .shotfull { position: absolute; inset: 0; overflow: auto; background: var(--bg); }
+.shot-overlay-img { width: 100%; height: auto; display: block; }
+.shot-overlay-empty, .live-body .shot-overlay-empty {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 8px;
+  padding: 32px 24px; text-align: center; color: var(--muted);
+}
+.shot-overlay-empty h2, .shot-overlay-empty h3,
+.live-body .shot-overlay-empty h2, .live-body .shot-overlay-empty h3 {
+  margin: 0; font: 400 28px/1.15 var(--serif); color: var(--ink);
+}
+.shot-overlay-empty p, .live-body .shot-overlay-empty p { margin: 0; font-size: 13.5px; max-width: 36em; }
+.privacy-hint {
+  margin: 8px 0 0; font-size: 12px; letter-spacing: .01em;
+  color: color-mix(in srgb, var(--muted) 90%, transparent);
+}
+#btn-find:disabled { opacity: .45; cursor: progress; }
