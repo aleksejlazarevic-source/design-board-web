@@ -203,7 +203,8 @@ async function handle(nodeReq, nodeRes, { publicDir, apiOverrides }) {
     await handler(req, wrapResponse(nodeRes));
     return;
   }
-  await serveStatic(nodeReq, nodeRes, publicDir, pathname);
+  const staticPath = pathname === '/' ? '/index.html' : pathname;
+  await serveStatic(nodeReq, nodeRes, publicDir, staticPath);
 }
 
 export async function createDevServer({ port = 0, host = '127.0.0.1', publicDir = defaultPublicDir, apiOverrides = {} } = {}) {

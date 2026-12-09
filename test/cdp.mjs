@@ -195,11 +195,11 @@ class Cdp {
   }
 }
 
-export async function launchCdp() {
+export async function launchCdp({ offline = true } = {}) {
   const bin = browserBin();
   if (!bin) throw new Error('chromium not found');
   const profile = mkdtempSync(join(tmpdir(), 'db-cdp-'));
-  const child = spawn(bin, [
+  const args = [
     '--headless=new',
     '--no-sandbox',
     '--disable-gpu',
@@ -211,9 +211,11 @@ export async function launchCdp() {
     '--disable-extensions',
     '--disable-background-networking',
     '--disable-sync',
-    '--host-resolver-rules=MAP * 0.0.0.0, EXCLUDE 127.0.0.1',
-    'about:blank',
-  ], { detached: true, stdio: ['ignore', 'ignore', 'pipe'] });
+  ];
+  // Offline tests must not resolve public hosts. The live gate opts out.
+  if (offline) args.push('--host-resolver-rules=MAP * 0.0.0.0, EXCLUDE 127.0.0.1');
+  args.push('about:blank');
+  const child = spawn(bin, args, { detached: true, stdio: ['ignore', 'ignore', 'pipe'] });
   let err = '';
   child.stderr.on('data', (chunk) => { err = (err + chunk).slice(-2000); });
   child.unref();
