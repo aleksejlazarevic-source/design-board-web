@@ -199,8 +199,14 @@ function isSelfApiOrOriginUrl(raw, origin = window.location.origin) {
   try {
     const base = origin || '';
     if (!base) return false;
-    const url = new URL(String(raw), base);
-    return url.origin === base;
+    const originUrl = new URL(base);
+    const trimmed = String(raw).trim();
+    if (!trimmed) return false;
+    let parsed;
+    if (trimmed.startsWith('/')) parsed = new URL(trimmed, originUrl);
+    else if (/^https?:\/\//i.test(trimmed)) parsed = new URL(trimmed);
+    else parsed = new URL('https://' + trimmed);
+    return parsed.host.toLowerCase() === originUrl.host.toLowerCase();
   } catch {
     return false;
   }

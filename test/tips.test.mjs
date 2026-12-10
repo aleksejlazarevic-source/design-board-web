@@ -293,6 +293,15 @@ test('first-visit tips move with the tab and stay dismissible', { timeout: 90_00
 
     await cdp.evalJs(`document.querySelector('[data-tab="snips"]').click()`);
     await until(cdp, tipVisibleExpr('snips', TIPS.snips.title), 10000, 'snips tip');
+    await cdp.evalJs(`window.__tipSettle = null`);
+    await until(cdp, `(() => {
+      const el = document.querySelector('#tip-pop');
+      if (!el || el.hidden || el.dataset.tab !== 'snips') return false;
+      const r = el.getBoundingClientRect();
+      const prev = window.__tipSettle;
+      window.__tipSettle = { x: r.x, y: r.y };
+      return !!prev && Math.abs(prev.x - r.x) < 0.5 && Math.abs(prev.y - r.y) < 0.5;
+    })()`, 5000, 'snips tip settled');
     const snipsText = await cdp.evalJs(`document.querySelector('#tip-pop').innerText`);
     assert.match(snipsText, /3 \/ 3/);
     assert.match(snipsText, /Clip visual details/);

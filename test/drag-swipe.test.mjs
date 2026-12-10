@@ -64,6 +64,9 @@ test('same-origin drops are ignored and POST /add rejects internal API URLs', as
   assert.equal(isSelfApiOrOriginUrl(`${ORIGIN}/`, ORIGIN), true);
   assert.equal(isSelfApiOrOriginUrl('/api/image?url=1&kind=shot', ORIGIN), true);
   assert.equal(isSelfApiOrOriginUrl('https://dropped-example.com', ORIGIN), false);
+  assert.equal(isSelfApiOrOriginUrl('dropped-example.com', ORIGIN), false);
+  assert.equal(isSelfApiOrOriginUrl('design-board-web.vercel.app/api/image?url=x', ORIGIN), true);
+  assert.equal(isSelfApiOrOriginUrl('/api/image?url=x', ORIGIN), true);
   assert.equal(isSelfApiOrOriginUrl('https://cdn.example/api/image?kind=shot', ORIGIN), false);
   assert.equal(isSelfApiOrOriginUrl('http://[', ORIGIN), false);
   assert.equal(isSelfApiOrOriginUrl(shot, ''), false);
@@ -318,7 +321,6 @@ test('discover screenshot drag swipes the card and self-drops are not saved', { 
     assert.equal(await cdp.evalJs(`document.querySelector('#n-saved').textContent`), '1');
     const freshToasts = await cdp.evalJs(`window.__toasts.slice(${mark})`);
     assert.deepEqual(freshToasts, []);
-    assert.equal(freshToasts.some((text) => String(text).includes('Already on your board')), false);
 
     await cdp.evalJs(`(() => {
       const url = 'https://dropped-example.com';
@@ -336,6 +338,22 @@ test('discover screenshot drag swipes the card and self-drops are not saved', { 
     assert.equal(savedDrop.host, 'dropped-example.com');
     assert.ok(savedDrop.url.startsWith('https://dropped-example.com'));
 
+    await cdp.evalJs(`(() => {
+      const url = 'dropped-bare.example';
+      const dt = new DataTransfer();
+      dt.setData('text/uri-list', url);
+      dt.setData('text/plain', url);
+      document.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
+      return true;
+    })()`);
+    await until(cdp, `document.querySelector('#n-saved').textContent === '3'`, 8000, 'schemeless external drop saved');
+    const savedBare = await until(cdp, `(async () => {
+      const rows = await ${READ_SAVED};
+      return rows.find((row) => row.host === 'dropped-bare.example') || null;
+    })()`, 8000, 'dropped-bare.example');
+    assert.equal(savedBare.host, 'dropped-bare.example');
+    assert.ok(savedBare.url.startsWith('https://dropped-bare.example'));
+
     const rejected = await cdp.evalJs(`(async () => {
       const { openStore } = await import('/store.js');
       const { createClientApi } = await import('/client-api.js');
@@ -347,7 +365,7 @@ test('discover screenshot drag swipes the card and self-drops are not saved', { 
     })()`);
     assert.equal(rejected.error, 'Cannot save internal API URL');
     assert.ok(String(rejected.url).includes('/api/image'));
-    assert.equal((await cdp.evalJs(READ_SAVED)).length, 2);
+    assert.equal((await cdp.evalJs(READ_SAVED)).length, 3);
 
     assert.equal(cdp.consoleErrors().length, 0, JSON.stringify(cdp.consoleErrors()));
     assert.equal(cdp.networkErrors().length, 0, JSON.stringify(cdp.networkErrors()));
