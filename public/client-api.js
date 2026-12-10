@@ -374,10 +374,25 @@ export function createClientApi({
     };
   }
 
+  function internalApiUrl(raw) {
+    const origin = globalThis.location?.origin;
+    if (!origin) return false;
+    try {
+      const url = new URL(String(raw), origin);
+      return url.origin === origin && url.pathname.startsWith('/api/');
+    } catch {
+      return false;
+    }
+  }
+
   async function addUrls(urls) {
     const list = asList(urls).slice(0, 50);
     const results = [];
     for (const raw of list) {
+      if (internalApiUrl(raw)) {
+        results.push({ url: raw, error: 'Cannot save internal API URL' });
+        continue;
+      }
       const norm = normalizeUrl(raw);
       if (!norm) {
         results.push({ input: raw, error: 'not a valid link' });

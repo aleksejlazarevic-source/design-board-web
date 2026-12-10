@@ -63,7 +63,7 @@ function snipCard(s) {
   const pal = (s.palette || []).slice(0, 5).map(p => `<i style="background:${esc(p.hex || p)}"></i>`).join('');
   const src = shownSrc(s);
   return `<article class="snip-card" data-id="${s.id}">
-    <div class="snip-thumb"><img src="${esc(src)}" alt="" loading="lazy"></div>
+    <div class="snip-thumb"><img src="${esc(src)}" alt="" loading="lazy" draggable="false"></div>
     <div class="snip-meta">
       <span class="host">${esc(s.sourceHost || s.sourceTitle || '')}</span>
       ${pal ? `<div class="strip">${pal}</div>` : ''}
@@ -77,7 +77,7 @@ function openSnipDrawer(id) {
   const s = (snipData.snips || []).find(x => x.id === id); if (!s) return;
   const d = $('#drawer'); const cats = (snipData.categories || []).map(c => `<option value="${esc(c.display)}"></option>`).join('');
   d.innerHTML = `<button class="ghost icon dr-close" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="dr-shot snip-hero">${shownSrc(s) ? `<img src="${esc(shownSrc(s))}" alt="">` : ''}</div>
+    <div class="dr-shot snip-hero">${shownSrc(s) ? `<img src="${esc(shownSrc(s))}" alt="" draggable="false">` : ''}</div>
     <div class="dr-body">
       <h2>${esc(s.category)}</h2>
       <div class="dr-url">${esc(s.sourceTitle || s.sourceHost)}</div>
@@ -420,7 +420,7 @@ export function openShotOverlay(item) {
   const body = $('#live-body');
   if (body) {
     body.innerHTML = item && item.shot
-      ? `<div class="shotfull"><img class="shot-overlay-img" src="${esc(item.shot)}" alt="" crossorigin="anonymous"></div>`
+      ? `<div class="shotfull"><img class="shot-overlay-img" src="${esc(item.shot)}" alt="" crossorigin="anonymous" draggable="false"></div>`
       : `<p class="muted">Screenshot not captured yet — close this and try Re-capture in the details panel.</p>`;
   }
   if (el) el.hidden = false;
@@ -530,7 +530,7 @@ function showPostSave(snip) {
   const form = $('#snip-save'); if (!form) { toast(`Saved to <b>${esc(snip.category)}</b>`); stopSnip(); return; }
   snip.showNobg = false;
   form.classList.add('post-save');
-  form.innerHTML = `<div class="post-preview"><img src="${esc(shownSrc(snip))}" alt=""></div>
+  form.innerHTML = `<div class="post-preview"><img src="${esc(shownSrc(snip))}" alt="" draggable="false"></div>
     <div class="post-copy"><b>Saved to ${esc(snip.category)}</b>
       <span class="muted">Toggle the background if you want, then download — or just keep it.</span></div>
     ${bgToggleHtml(snip)}

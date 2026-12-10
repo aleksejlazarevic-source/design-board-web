@@ -108,8 +108,8 @@ function starButtonHTML(favourite) {
 function cardHTML(i) {
   const working = i.enrich === 'pending' || i.enrich === 'running';
   const pal = i.palette.length ? `<div class="strip">${i.palette.map(p => `<i style="background:${p.hex};flex:${Math.max(p.share, .06)}"></i>`).join('')}</div>` : '';
-  const shot = i.shot ? `<img src="${esc(i.shot)}" alt="" loading="lazy">` : `<div class="ph ${working ? 'shimmer' : ''}">${working ? '' : esc(i.host)}</div>`;
-  const fav = i.favicon ? `<img src="${esc(i.favicon)}" alt="">` : esc((i.host || '?')[0].toUpperCase());
+  const shot = i.shot ? `<img src="${esc(i.shot)}" alt="" loading="lazy" draggable="false">` : `<div class="ph ${working ? 'shimmer' : ''}">${working ? '' : esc(i.host)}</div>`;
+  const fav = i.favicon ? `<img src="${esc(i.favicon)}" alt="" draggable="false">` : esc((i.host || '?')[0].toUpperCase());
   const picked = skills.isSelected(i.id);
   return `<article class="card${picked ? ' selected' : ''}" data-id="${i.id}">
     <div class="shot" data-act="visit">${shot}
@@ -195,6 +195,16 @@ function extractUrls(text) {
   const out = []; for (const line of String(text).split(/[\r\n\s,]+/)) { const t = line.trim(); if (!t) continue; if (/^https?:\/\//i.test(t) || /^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(t)) out.push(t); }
   return [...new Set(out)];
 }
+function isSelfApiOrOriginUrl(raw, origin = window.location.origin) {
+  try {
+    const base = origin || '';
+    if (!base) return false;
+    const url = new URL(String(raw), base);
+    return url.origin === base;
+  } catch {
+    return false;
+  }
+}
 async function addLinks(urls) {
   if (!urls.length) { toast('That doesn’t look like a link'); return; }
   try {
@@ -214,8 +224,20 @@ document.addEventListener('paste', e => {
   const urls = extractUrls(e.clipboardData.getData('text')); if (!urls.length) return; e.preventDefault();
   addLinks(urls);
 });
+let internalDrag = false;
+document.addEventListener('dragstart', () => { internalDrag = true; }, true);
+// A cancelled dragstart never reaches dragend. Clear it after this turn so a later
+// external drop still saves, while a drop in the same turn still sees the flag.
+document.addEventListener('dragstart', e => { queueMicrotask(() => { if (e.defaultPrevented) internalDrag = false; }); });
+document.addEventListener('dragend', () => { internalDrag = false; });
 document.addEventListener('dragover', e => e.preventDefault());
-document.addEventListener('drop', e => { e.preventDefault(); const t = e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text'); const u = extractUrls(t); if (u.length) addLinks(u); });
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  if (internalDrag) { internalDrag = false; return; }
+  const t = (e.dataTransfer && (e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text'))) || '';
+  const u = extractUrls(t).filter(raw => !isSelfApiOrOriginUrl(raw));
+  if (u.length) addLinks(u);
+});
 
 // ---------- drawer ----------
 function closeDrawer() {
@@ -229,7 +251,7 @@ function openDrawer(id, keepScroll) {
   S.drawerId = id; const d = $('#drawer'); d.dataset.sig = sig(i);
   const working = i.enrich === 'pending' || i.enrich === 'running';
   d.innerHTML = `<button class="ghost icon dr-close" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="dr-shot">${i.shot ? `<img src="${esc(i.shot)}" alt="">` : `<div class="${working ? 'shimmer' : ''}" style="height:100%"></div>`}</div>
+    <div class="dr-shot">${i.shot ? `<img src="${esc(i.shot)}" alt="" draggable="false">` : `<div class="${working ? 'shimmer' : ''}" style="height:100%"></div>`}</div>
     <div class="dr-body">
       <h2>${esc(i.title)}</h2><div class="dr-url">${esc(i.url)}</div>
       ${i.description ? `<p class="dr-desc">${esc(i.description)}</p>` : ''}
@@ -314,7 +336,7 @@ function updateSub() {
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
 
 function topCardHTML(i) {
-  const fav = i.favicon ? `<img src="${esc(i.favicon)}" alt="">` : esc((i.host || '?')[0].toUpperCase());
+  const fav = i.favicon ? `<img src="${esc(i.favicon)}" alt="" draggable="false">` : esc((i.host || '?')[0].toUpperCase());
   return `<div class="grip"></div>
   <div class="dbar" id="dbar"><span class="fav">${fav}</span><div class="t"><b>${esc(i.title || i.host)}</b><span>${esc(i.host)}</span></div>
     <span class="src">${esc(i.source || '')}</span>
@@ -341,7 +363,7 @@ function mountBody(item) { showShot(item); }
 function showShot(item) {
   const body = $('#dbody'); if (!body) return;
   body.innerHTML = item.shot
-    ? `<div class="shotfull"><img src="${esc(item.shot)}" alt=""></div>`
+    ? `<div class="shotfull"><img src="${esc(item.shot)}" alt="" draggable="false"></div>`
     : `<div class="shimmer" style="position:absolute;inset:0"></div><div class="loadnote"><span class="spin"></span>Screenshot is still being captured…</div>`;
 }
 document.addEventListener('click', e => {
@@ -352,13 +374,22 @@ document.addEventListener('click', e => {
 let drag = null;
 function bindDrag() {
   const card = $('#deck .dcard.front'); if (!card) return;
-  const bar = $('#dbar');
-  const start = e => { if (S.busy || e.target.closest('button')) return; drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, el: card }; card.setPointerCapture?.(e.pointerId); card.style.transition = 'none'; };
-  bar.addEventListener('pointerdown', start);
+  const start = e => {
+    if (S.busy || isSnipping() || e.button !== 0) return;
+    if (e.target.closest('button, a, input, textarea')) return;
+    const shot = e.target.closest('.shotfull');
+    if (shot && shot.scrollHeight > shot.clientHeight && e.offsetX > shot.clientWidth) return;
+    e.preventDefault();
+    drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, el: card };
+    card.setPointerCapture?.(e.pointerId);
+    card.style.transition = 'none';
+  };
+  card.addEventListener('pointerdown', start);
   card.addEventListener('pointermove', e => { if (!drag) return; drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y; paintDrag(drag.dx, drag.dy); });
   const end = () => { if (!drag) return; const { dx, dy } = drag; drag = null; card.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
     if (dx > 150) swipe('right'); else if (dx < -150) swipe('left'); else if (dy < -150 && Math.abs(dx) < 150) swipe('up'); else { card.style.transform = ''; stamps(0, 0); } };
   card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+  card.addEventListener('dragstart', e => e.preventDefault());
 }
 function stamps(dx, dy) {
   const c = $('#deck .dcard.front'); if (!c) return; const k = v => Math.max(0, Math.min(1, v / 150));

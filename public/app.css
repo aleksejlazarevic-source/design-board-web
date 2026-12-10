@@ -114,7 +114,9 @@ header.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1
 .src{font:600 11px var(--sans);color:var(--muted);padding:4px 10px;border-radius:99px;background:var(--surface2)}
 .dbody{position:relative;flex:1;background:var(--surface2);overflow:hidden}
 .dbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-.dbody .shotfull{position:absolute;inset:0;overflow:auto}.dbody .shotfull img{width:100%;display:block}
+.dbody .shotfull{position:absolute;inset:0;overflow:auto;cursor:grab}.dbody .shotfull:active{cursor:grabbing}
+.dbody .shotfull img{width:100%;display:block;cursor:grab}.dbody .shotfull:active img{cursor:grabbing}
+.shot img,.fav img,.dr-shot img,.dbody .shotfull img,.snip-thumb img,.snip-hero img,.shot-overlay-img{-webkit-user-drag:none;user-select:none}
 .loadnote{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;background:rgba(20,19,15,.82);color:#fff;border-radius:99px;padding:8px 16px;font-weight:550;backdrop-filter:blur(8px);display:flex;gap:10px;align-items:center;white-space:nowrap}
 .stamp{position:absolute;top:70px;z-index:5;font:700 36px var(--sans);letter-spacing:.06em;padding:6px 18px;border:5px solid;border-radius:14px;opacity:0;pointer-events:none;background:rgba(255,255,255,.65)}
 .stamp.s-yes{left:30px;color:var(--yes);transform:rotate(-12deg)}.stamp.s-no{right:30px;color:var(--no);transform:rotate(12deg)}.stamp.s-star{left:50%;margin-left:-70px;top:auto;bottom:80px;color:var(--star);font-size:34px}
@@ -135,6 +137,7 @@ header.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1
 
 /* ----- snip mode ----- */
 body.snipping{user-select:none}
+body.snipping .dbody .shotfull,body.snipping .dbody .shotfull:active,body.snipping .dbody .shotfull img,body.snipping .dbody .shotfull:active img{cursor:crosshair}
 .snip-host{position:relative}
 #snip-layer{position:absolute;inset:0;z-index:30;cursor:crosshair;overflow:hidden}
 .snip-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;background:rgba(20,19,15,.86);color:#fff;border-radius:999px;padding:8px 16px;font-weight:550;font-size:13px;pointer-events:none;white-space:nowrap;backdrop-filter:blur(8px);box-shadow:var(--shadow)}
