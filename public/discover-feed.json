@@ -1,6 +1,50 @@
 {
-  "updatedAt": "2026-12-13T21:29:28.837Z",
+  "updatedAt": "2026-12-15T01:33:39.405Z",
   "items": [
+    {
+      "url": "https://www.sybiosme.com/en",
+      "urlKey": "sybiosme.com/en",
+      "host": "sybiosme.com",
+      "title": "Sybiosme",
+      "description": "Sybiosme offers custom subscription-based websites that include design, development, hosting, maintenance and ongoing improvements. The site has a bold, technology-led aesthetic built around large typography, monochrome halftone imagery, visible dot grids, dark modular panels and sharp orange accent",
+      "source": "onepagelove.com",
+      "sourceUrl": "https://onepagelove.com/sybiosme",
+      "shotUrl": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/12/sybiosme-landing-page.png",
+      "faviconUrl": "https://www.sybiosme.com/favicon.ico"
+    },
+    {
+      "url": "https://www.surbee.dev",
+      "urlKey": "surbee.dev",
+      "host": "surbee.dev",
+      "title": "Surbee",
+      "description": "Surbee | Frontier AI quality layer for survey data on Landbook - get inspired by landing design and more",
+      "source": "land-book.com",
+      "sourceUrl": "https://land-book.com/websites/104778-surbee-frontier-ai-quality-layer-for-survey-data",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/104778/mcp-transfer-foaj6qfit0r4bB0L8LD?signature=f482066edb376c99205c590f0f2a897fa59e9045cbe9cdf2de0baf8cb16b5182",
+      "faviconUrl": "https://www.surbee.dev/favicon.ico"
+    },
+    {
+      "url": "https://frantz-lamothe.com",
+      "urlKey": "frantz-lamothe.com",
+      "host": "frantz-lamothe.com",
+      "title": "Frantz Lamothe",
+      "description": "A round gallery you can walk through: paintings by Frantz Lamothe on one curved wall, and a door into a second room with nine hand-painted jackets.",
+      "source": "csswinner.com",
+      "sourceUrl": "https://www.csswinner.com/details/frantz-lamothe-the-round-gallery/19627",
+      "shotUrl": "https://cdn.csswinner.com/images/winners/2026/dec/203067706.jpg",
+      "faviconUrl": "https://frantz-lamothe.com/favicon.ico"
+    },
+    {
+      "url": "https://beamroom.com",
+      "urlKey": "beamroom.com",
+      "host": "beamroom.com",
+      "title": "Beamroom",
+      "description": "",
+      "source": "minimal.gallery",
+      "sourceUrl": "https://minimal.gallery/websites/",
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/12/beamroom.com_-900x500.jpg",
+      "faviconUrl": "https://beamroom.com/favicon.ico"
+    },
     {
       "url": "https://premotio.com",
       "urlKey": "premotio.com",
@@ -13,37 +57,37 @@
       "faviconUrl": "https://premotio.com/favicon.ico"
     },
     {
-      "url": "https://www.tryminmin.com",
-      "urlKey": "tryminmin.com",
-      "host": "tryminmin.com",
-      "title": "Minmin: AI dictation and meeting notes for Mac and Windows",
-      "description": "Minmin: AI dictation and meeting notes for Mac and Windows on Landbook - get inspired by landing design and more",
+      "url": "https://lightsprint.ai",
+      "urlKey": "lightsprint.ai",
+      "host": "lightsprint.ai",
+      "title": "LightSprint",
+      "description": "LightSprint - Software factory for product teams on Landbook - get inspired by landing design and more",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/104449-minmin-ai-dictation-and-meeting-notes-for-mac-and-windows",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/104449/mcp-transfer-l34jsccbf1sn1z5FaHJ?signature=89b7dce1c6617159e18461f795e182b8e748c9a39949a26f042215a14cb062d7",
-      "faviconUrl": "https://www.tryminmin.com/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/104664-lightsprint-software-factory-for-product-teams",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/website/104664/35818c67ecfc6730-screenshot.webp?signature=fba747e376cdb63220646a437a1cdfebe9323cb369b0cc80393728a5c55fc11d",
+      "faviconUrl": "https://lightsprint.ai/favicon.ico"
     },
     {
-      "url": "https://meraia.it/en/",
-      "urlKey": "meraia.it/en",
-      "host": "meraia.it",
-      "title": "Meraia",
-      "description": "Italian creative studio. Two 3D hands, one human, one robotic, answer your gesture; a robot arm flies through the sketches. Websites you don't look at. You step inside.",
+      "url": "https://seeitalytravel.com",
+      "urlKey": "seeitalytravel.com",
+      "host": "seeitalytravel.com",
+      "title": "See Italy",
+      "description": "An emotion-led digital experience for a boutique Italian travel brand, where editorial storytelling and art direction redefine the way we explore Italy.",
       "source": "csswinner.com",
-      "sourceUrl": "https://www.csswinner.com/details/meraia/19616",
-      "shotUrl": "https://cdn.csswinner.com/images/winners/2026/dec/465067271.jpg",
-      "faviconUrl": "https://meraia.it/favicon.ico"
+      "sourceUrl": "https://www.csswinner.com/details/see-italy/19606",
+      "shotUrl": "https://cdn.csswinner.com/images/websites/2026/nov/1122662612.jpg",
+      "faviconUrl": "https://seeitalytravel.com/favicon.ico"
     },
     {
-      "url": "https://enroute.cc",
-      "urlKey": "enroute.cc",
-      "host": "enroute.cc",
-      "title": "Enroute",
+      "url": "https://francoisbach.com",
+      "urlKey": "francoisbach.com",
+      "host": "francoisbach.com",
+      "title": "Frank Bach",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/enroute.cc-900x500.jpg",
-      "faviconUrl": "https://enroute.cc/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/11/francoisbach.com_-900x500.jpg",
+      "faviconUrl": "https://francoisbach.com/favicon.ico"
     },
     {
       "url": "https://www.heygoalkeeper.in",
@@ -57,37 +101,37 @@
       "faviconUrl": "https://www.heygoalkeeper.in/favicon.ico"
     },
     {
-      "url": "https://www.blond.cc",
-      "urlKey": "blond.cc",
-      "host": "blond.cc",
-      "title": "BLOND — Industrial Design and Product Design",
-      "description": "BLOND — Industrial Design and Product Design on Landbook - get inspired by portfolio design and more",
+      "url": "https://www.dropgenie.com",
+      "urlKey": "dropgenie.com",
+      "host": "dropgenie.com",
+      "title": "DropGenie",
+      "description": "DropGenie | Digital Microfluidics for Functional Genomics on Landbook - get inspired by landing design and more",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/104608-blond-industrial-design-and-product-design",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:1440x2160/1200x0/filters:format(webp)/website/104608/f157a4343794ea2f-screenshot-upload?signature=0466bb6c94ad66850a45ce73f69c5faf235bb931e720c04a868f43a2e1ca6b59",
-      "faviconUrl": "https://www.blond.cc/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/104688-dropgenie-digital-microfluidics-for-functional-genomics",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:2250x3375/1200x0/website/104688/3afc7d634e8cc44c-screenshot.webp?signature=dccbef561794291d7a7aa3292599f341ed60220cbb19395cefec5a7625bdaf0a",
+      "faviconUrl": "https://www.dropgenie.com/favicon.ico"
     },
     {
-      "url": "https://www.brand2game.com/games/Playbox.html?lang=en",
-      "urlKey": "brand2game.com/games/playbox.html?lang=en",
-      "host": "brand2game.com",
-      "title": "Product Mix by Brand2Game",
-      "description": "An eight-level browser puzzle that turns a brand’s products into game pieces. Play Product Mix and see how it adapts to branded campaigns.",
+      "url": "https://onsenspa-niseko.com",
+      "urlKey": "onsenspa-niseko.com",
+      "host": "onsenspa-niseko.com",
+      "title": "onsenSPA Niseko",
+      "description": "A spa that comes to your room in Niseko: WebGL frost melts, video fills letter-shaped windows, sound follows each scene, and a hand scroll runs from Tokyo to snow.",
       "source": "csswinner.com",
-      "sourceUrl": "https://www.csswinner.com/details/product-mix-by-brand2game/19601",
-      "shotUrl": "https://cdn.csswinner.com/images/websites/2026/nov/253951047.jpg",
-      "faviconUrl": "https://www.brand2game.com/favicon.ico"
+      "sourceUrl": "https://www.csswinner.com/details/onsenspa-niseko/19641",
+      "shotUrl": "https://cdn.csswinner.com/images/websites/2026/dec/1821021124.jpg",
+      "faviconUrl": "https://onsenspa-niseko.com/favicon.ico"
     },
     {
-      "url": "https://candelaoffice.com",
-      "urlKey": "candelaoffice.com",
-      "host": "candelaoffice.com",
-      "title": "Candela Office",
+      "url": "https://enroute.cc",
+      "urlKey": "enroute.cc",
+      "host": "enroute.cc",
+      "title": "Enroute",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/12/candelaoffice.com_-900x500.jpg",
-      "faviconUrl": "https://candelaoffice.com/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/enroute.cc-900x500.jpg",
+      "faviconUrl": "https://enroute.cc/favicon.ico"
     },
     {
       "url": "https://ahm.et",
@@ -101,37 +145,37 @@
       "faviconUrl": "https://ahm.et/favicon.ico"
     },
     {
-      "url": "https://mistral.ai",
-      "urlKey": "mistral.ai",
-      "host": "mistral.ai",
-      "title": "Mistral",
-      "description": "Mistral | #1 in Sovereign AI: Frontier Open Models You Own on Landbook - get inspired by landing design and more",
+      "url": "https://www.shadcnblocks.com/template/verdict",
+      "urlKey": "shadcnblocks.com/template/verdict",
+      "host": "shadcnblocks.com",
+      "title": "Verdict",
+      "description": "Verdict - Professional services template Next.js & Astro, $79. Design by Shadcnblocks. Live preview, pricing and details on Landbook.",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/104660-mistral-1-in-sovereign-ai-frontier-open-models-you-own",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/104660/mcp-transfer-qt0b4clc4hvo7SGR04U?signature=8a1cb1eb913624480a1f3676eca014d5d6e16b41ebb36393fcc98d8860417518",
-      "faviconUrl": "https://mistral.ai/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/102885-verdict-professional-services-template-next-js-and-astro",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/102885/32d3414da89b5e12-screenshot.jpg?signature=e0480a696dda25f0a0ad099e7a0f21530a1c5e1515c9f5cc1466b4ea6972b11b",
+      "faviconUrl": "https://www.shadcnblocks.com/favicon.ico"
     },
     {
-      "url": "https://format-3.co",
-      "urlKey": "format-3.co",
-      "host": "format-3.co",
-      "title": "Format-3",
-      "description": "Format-3 is an independent digital product agency. Big agencies sell you a team. We are the team. A dark, cinematic site that leads with work and proves it.",
+      "url": "https://meraia.it/en/",
+      "urlKey": "meraia.it/en",
+      "host": "meraia.it",
+      "title": "Meraia",
+      "description": "Italian creative studio. Two 3D hands, one human, one robotic, answer your gesture; a robot arm flies through the sketches. Websites you don't look at. You step inside.",
       "source": "csswinner.com",
-      "sourceUrl": "https://www.csswinner.com/details/format-3/19640",
-      "shotUrl": "https://cdn.csswinner.com/images/websites/2026/dec/1171559373.jpg",
-      "faviconUrl": "https://format-3.co/favicon.ico"
+      "sourceUrl": "https://www.csswinner.com/details/meraia/19616",
+      "shotUrl": "https://cdn.csswinner.com/images/winners/2026/dec/465067271.jpg",
+      "faviconUrl": "https://meraia.it/favicon.ico"
     },
     {
-      "url": "https://fieldunit.co",
-      "urlKey": "fieldunit.co",
-      "host": "fieldunit.co",
-      "title": "Field Unit",
+      "url": "https://candelaoffice.com",
+      "urlKey": "candelaoffice.com",
+      "host": "candelaoffice.com",
+      "title": "Candela Office",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/12/fieldunit.co_-900x500.jpg",
-      "faviconUrl": "https://fieldunit.co/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/12/candelaoffice.com_-900x500.jpg",
+      "faviconUrl": "https://candelaoffice.com/favicon.ico"
     },
     {
       "url": "https://www.kyryloorlov.com",
@@ -145,59 +189,15 @@
       "faviconUrl": "https://www.kyryloorlov.com/favicon.ico"
     },
     {
-      "url": "https://www.aftercollaborative.com",
-      "urlKey": "aftercollaborative.com",
-      "host": "aftercollaborative.com",
-      "title": "After Co. — Design & Build Studio, Los Angeles",
-      "description": "After Co. — Design & Build Studio, Los Angeles on Landbook - get inspired by portfolio design and more",
+      "url": "https://vivianrosenthal.com",
+      "urlKey": "vivianrosenthal.com",
+      "host": "vivianrosenthal.com",
+      "title": "Breathwork, Sound and Healing in NYC — Vivian Rosenthal",
+      "description": "Breathwork, Sound and Healing in NYC — Vivian Rosenthal on Landbook - get inspired by portfolio design and more",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/104605-after-co-design-and-build-studio-los-angeles",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:1440x2160/1200x0/filters:format(webp)/website/104605/e36100298f3e14aa-screenshot-upload?signature=368bae698ffe6fc7fe0138d43bacd630326d261576562f09742dd0572c767976",
-      "faviconUrl": "https://www.aftercollaborative.com/favicon.ico"
-    },
-    {
-      "url": "https://ennisz.com",
-      "urlKey": "ennisz.com",
-      "host": "ennisz.com",
-      "title": "ENNISZ.COM",
-      "description": "Ennis Zhuang, design engineer. Design is breaking things apart and putting them back together, so one WebGL particle field becomes every scene, page and line of text.",
-      "source": "csswinner.com",
-      "sourceUrl": "https://www.csswinner.com/details/enniszcom/19623",
-      "shotUrl": "https://cdn.csswinner.com/images/winners/2026/dec/1202226480.jpg",
-      "faviconUrl": "https://ennisz.com/favicon.ico"
-    },
-    {
-      "url": "https://www.unfiltrdstudio.com",
-      "urlKey": "unfiltrdstudio.com",
-      "host": "unfiltrdstudio.com",
-      "title": "Unfiltrd Studio",
-      "description": "",
-      "source": "minimal.gallery",
-      "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/unfiltrdstudio.com_-900x500.jpg",
-      "faviconUrl": "https://www.unfiltrdstudio.com/favicon.ico"
-    },
-    {
-      "url": "https://www.rebarbizops.com",
-      "urlKey": "rebarbizops.com",
-      "host": "rebarbizops.com",
-      "title": "REBAR",
-      "description": "Rebar BizOps consulting helps business owners create systems, delegate responsibilities, and reduce their involvement in daily operations. The website uses a restrained corporate palette, bold typography, and friendly office illustrations to make the service feel professional but approachable. Full",
-      "source": "onepagelove.com",
-      "sourceUrl": "https://onepagelove.com/rebar",
-      "shotUrl": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/12/rebar-landing-page-preview.png",
-      "faviconUrl": "https://www.rebarbizops.com/favicon.ico"
-    },
-    {
-      "url": "https://www.coframe.com",
-      "urlKey": "coframe.com",
-      "host": "coframe.com",
-      "title": "Coframe: AI-Powered CRO. A Faster Path to Revenue.",
-      "description": "Coframe: AI-Powered CRO. A Faster Path to Revenue. on Landbook - get inspired by landing design and more",
-      "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/103985-coframe-ai-powered-cro-a-faster-path-to-revenue",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/103985/mcp-transfer-c6nvrdupofgd9gol0SL?signature=51e11c93f21c71ec68dfadef489ec6c806c6dd3a98a4d71857b2810c1300e6c7",
-      "faviconUrl": "https://www.coframe.com/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/104695-breathwork-sound-and-healing-in-nyc-vivian-rosenthal",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:1920x2880/1200x0/website/104695/4b5e0f2bc03f79f0-screenshot.webp?signature=893d91f0662671afac5dc0c396241530e0b1f3c7b901612f5ead21f161e2d4e0",
+      "faviconUrl": "https://vivianrosenthal.com/favicon.ico"
     },
     {
       "url": "https://aday.daikifujita.com",
@@ -211,15 +211,48 @@
       "faviconUrl": "https://aday.daikifujita.com/favicon.ico"
     },
     {
-      "url": "https://niallhodsonphotography.com",
-      "urlKey": "niallhodsonphotography.com",
-      "host": "niallhodsonphotography.com",
-      "title": "Niall Hodson",
+      "url": "https://fieldunit.co",
+      "urlKey": "fieldunit.co",
+      "host": "fieldunit.co",
+      "title": "Field Unit",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/niallhodsonphotography.com_-900x500.jpg",
-      "faviconUrl": "https://niallhodsonphotography.com/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/12/fieldunit.co_-900x500.jpg",
+      "faviconUrl": "https://fieldunit.co/favicon.ico"
+    },
+    {
+      "url": "https://www.rebarbizops.com",
+      "urlKey": "rebarbizops.com",
+      "host": "rebarbizops.com",
+      "title": "REBAR",
+      "description": "Rebar BizOps consulting helps business owners create systems, delegate responsibilities, and reduce their involvement in daily operations. The website uses a restrained corporate palette, bold typography, and friendly office illustrations to make the service feel professional but approachable. Full",
+      "source": "onepagelove.com",
+      "sourceUrl": "https://onepagelove.com/rebar",
+      "shotUrl": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/12/rebar-landing-page-preview.png",
+      "faviconUrl": "https://www.rebarbizops.com/favicon.ico"
+    },
+    {
+      "url": "https://www.tryminmin.com",
+      "urlKey": "tryminmin.com",
+      "host": "tryminmin.com",
+      "title": "Minmin: AI dictation and meeting notes for Mac and Windows",
+      "description": "Minmin: AI dictation and meeting notes for Mac and Windows on Landbook - get inspired by landing design and more",
+      "source": "land-book.com",
+      "sourceUrl": "https://land-book.com/websites/104449-minmin-ai-dictation-and-meeting-notes-for-mac-and-windows",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/104449/mcp-transfer-l34jsccbf1sn1z5FaHJ?signature=89b7dce1c6617159e18461f795e182b8e748c9a39949a26f042215a14cb062d7",
+      "faviconUrl": "https://www.tryminmin.com/favicon.ico"
+    },
+    {
+      "url": "https://www.unfiltrdstudio.com",
+      "urlKey": "unfiltrdstudio.com",
+      "host": "unfiltrdstudio.com",
+      "title": "Unfiltrd Studio",
+      "description": "",
+      "source": "minimal.gallery",
+      "sourceUrl": "https://minimal.gallery/websites/",
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/unfiltrdstudio.com_-900x500.jpg",
+      "faviconUrl": "https://www.unfiltrdstudio.com/favicon.ico"
     },
     {
       "url": "https://portresearch.co",
@@ -233,26 +266,26 @@
       "faviconUrl": "https://portresearch.co/favicon.ico"
     },
     {
-      "url": "https://spade.com",
-      "urlKey": "spade.com",
-      "host": "spade.com",
-      "title": "The data & AI platform for modern finance",
-      "description": "The data & AI platform for modern finance | Spade on Landbook - get inspired by landing design and more",
+      "url": "https://www.blond.cc",
+      "urlKey": "blond.cc",
+      "host": "blond.cc",
+      "title": "BLOND — Industrial Design and Product Design",
+      "description": "BLOND — Industrial Design and Product Design on Landbook - get inspired by portfolio design and more",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/103775-the-data-and-ai-platform-for-modern-finance-spade",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:1440x2160/1200x0/website/103775/86e3982a7fcf2b38-screenshot.webp?signature=60a3bcb75b3c34f72db62605760bdb1ac2f15fcee319b27099cb84640d4e985f",
-      "faviconUrl": "https://spade.com/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/104608-blond-industrial-design-and-product-design",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:1440x2160/1200x0/filters:format(webp)/website/104608/f157a4343794ea2f-screenshot-upload?signature=0466bb6c94ad66850a45ce73f69c5faf235bb931e720c04a868f43a2e1ca6b59",
+      "faviconUrl": "https://www.blond.cc/favicon.ico"
     },
     {
-      "url": "https://burbia.studio",
-      "urlKey": "burbia.studio",
-      "host": "burbia.studio",
-      "title": "Burbia",
+      "url": "https://niallhodsonphotography.com",
+      "urlKey": "niallhodsonphotography.com",
+      "host": "niallhodsonphotography.com",
+      "title": "Niall Hodson",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/12/burbia.studio-900x500.jpg",
-      "faviconUrl": "https://burbia.studio/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/niallhodsonphotography.com_-900x500.jpg",
+      "faviconUrl": "https://niallhodsonphotography.com/favicon.ico"
     },
     {
       "url": "https://notreal.media",
@@ -266,26 +299,26 @@
       "faviconUrl": "https://notreal.media/favicon.ico"
     },
     {
-      "url": "https://raesocialagency.com",
-      "urlKey": "raesocialagency.com",
-      "host": "raesocialagency.com",
-      "title": "Rae Social Agency",
-      "description": "Rae Social Agency | Social Media & Creative Melbourne on Landbook - get inspired by portfolio design and more",
+      "url": "https://mistral.ai",
+      "urlKey": "mistral.ai",
+      "host": "mistral.ai",
+      "title": "Mistral",
+      "description": "Mistral | #1 in Sovereign AI: Frontier Open Models You Own on Landbook - get inspired by landing design and more",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/103857-rae-social-agency-social-media-and-creative-melbourne",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/103857/mcp-transfer-vfk4mua83qsrdEjVn1Z?signature=d30698c3f97af267bb2e66d598e31845e094db2218c93c0ac01fade6fb86f114",
-      "faviconUrl": "https://raesocialagency.com/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/104660-mistral-1-in-sovereign-ai-frontier-open-models-you-own",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/104660/mcp-transfer-qt0b4clc4hvo7SGR04U?signature=8a1cb1eb913624480a1f3676eca014d5d6e16b41ebb36393fcc98d8860417518",
+      "faviconUrl": "https://mistral.ai/favicon.ico"
     },
     {
-      "url": "https://www.lovably.com",
-      "urlKey": "lovably.com",
-      "host": "lovably.com",
-      "title": "Lovably",
+      "url": "https://burbia.studio",
+      "urlKey": "burbia.studio",
+      "host": "burbia.studio",
+      "title": "Burbia",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/lovably.com_-900x500.jpg",
-      "faviconUrl": "https://www.lovably.com/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/12/burbia.studio-900x500.jpg",
+      "faviconUrl": "https://burbia.studio/favicon.ico"
     },
     {
       "url": "https://afterglow.place/site/",
@@ -299,26 +332,26 @@
       "faviconUrl": "https://afterglow.place/favicon.ico"
     },
     {
-      "url": "https://www.conduit.ai",
-      "urlKey": "conduit.ai",
-      "host": "conduit.ai",
-      "title": "Conduit",
-      "description": "Conduit | AI agents for hospitality on Landbook - get inspired by landing design and more",
+      "url": "https://www.aftercollaborative.com",
+      "urlKey": "aftercollaborative.com",
+      "host": "aftercollaborative.com",
+      "title": "After Co. — Design & Build Studio, Los Angeles",
+      "description": "After Co. — Design & Build Studio, Los Angeles on Landbook - get inspired by portfolio design and more",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/104113-conduit-ai-agents-for-hospitality",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/104113/mcp-transfer-u3esbgubuf8u2O7ktp0?signature=8ddebc62fc401c1dad554730adb38101e2a70f727d534322112ff032b1ab7f30",
-      "faviconUrl": "https://www.conduit.ai/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/104605-after-co-design-and-build-studio-los-angeles",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:1440x2160/1200x0/filters:format(webp)/website/104605/e36100298f3e14aa-screenshot-upload?signature=368bae698ffe6fc7fe0138d43bacd630326d261576562f09742dd0572c767976",
+      "faviconUrl": "https://www.aftercollaborative.com/favicon.ico"
     },
     {
-      "url": "https://mannadesign.net",
-      "urlKey": "mannadesign.net",
-      "host": "mannadesign.net",
-      "title": "Manna",
+      "url": "https://www.lovably.com",
+      "urlKey": "lovably.com",
+      "host": "lovably.com",
+      "title": "Lovably",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/mannadesign.net_-900x500.jpg",
-      "faviconUrl": "https://mannadesign.net/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/lovably.com_-900x500.jpg",
+      "faviconUrl": "https://www.lovably.com/favicon.ico"
     },
     {
       "url": "https://gaspardcourrier.com",
@@ -332,26 +365,26 @@
       "faviconUrl": "https://gaspardcourrier.com/favicon.ico"
     },
     {
-      "url": "https://www.replay.ai",
-      "urlKey": "replay.ai",
-      "host": "replay.ai",
-      "title": "Replay",
-      "description": "Replay | Data as Growth Capital on Landbook - get inspired by landing design and more",
+      "url": "https://www.coframe.com",
+      "urlKey": "coframe.com",
+      "host": "coframe.com",
+      "title": "Coframe: AI-Powered CRO. A Faster Path to Revenue.",
+      "description": "Coframe: AI-Powered CRO. A Faster Path to Revenue. on Landbook - get inspired by landing design and more",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/103980-replay-data-as-growth-capital",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/103980/mcp-transfer-aiv5nbc08a3g6OHvW32?signature=be8c1970e78af9b2e988d8bda65708a288f6dccab991fd7816464563230e9887",
-      "faviconUrl": "https://www.replay.ai/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/103985-coframe-ai-powered-cro-a-faster-path-to-revenue",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/103985/mcp-transfer-c6nvrdupofgd9gol0SL?signature=51e11c93f21c71ec68dfadef489ec6c806c6dd3a98a4d71857b2810c1300e6c7",
+      "faviconUrl": "https://www.coframe.com/favicon.ico"
     },
     {
-      "url": "https://leslie.world",
-      "urlKey": "leslie.world",
-      "host": "leslie.world",
-      "title": "Leslie World",
+      "url": "https://mannadesign.net",
+      "urlKey": "mannadesign.net",
+      "host": "mannadesign.net",
+      "title": "Manna",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/leslie.world_-900x500.jpg",
-      "faviconUrl": "https://leslie.world/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/mannadesign.net_-900x500.jpg",
+      "faviconUrl": "https://mannadesign.net/favicon.ico"
     },
     {
       "url": "https://www.northeasttomato.com",
@@ -365,26 +398,26 @@
       "faviconUrl": "https://www.northeasttomato.com/favicon.ico"
     },
     {
-      "url": "https://www.plasma.org",
-      "urlKey": "plasma.org",
-      "host": "plasma.org",
-      "title": "The US dollar account and card for a global life",
-      "description": "The US dollar account and card for a global life | Plasma on Landbook - get inspired by landing design and more",
+      "url": "https://spade.com",
+      "urlKey": "spade.com",
+      "host": "spade.com",
+      "title": "The data & AI platform for modern finance",
+      "description": "The data & AI platform for modern finance | Spade on Landbook - get inspired by landing design and more",
       "source": "land-book.com",
-      "sourceUrl": "https://land-book.com/websites/104142-the-us-dollar-account-and-card-for-a-global-life-plasma",
-      "shotUrl": "https://cdn.land-book.com/image/0x0:2880x4320/1200x0/filters:format(webp)/website/104142/mcp-transfer-r055cags2b3f1O4U8AU?signature=5c1d1bfe2432691c218d7364f9924c5b6d1b2279d81f0fb6ec0edda68cbf5dfc",
-      "faviconUrl": "https://www.plasma.org/favicon.ico"
+      "sourceUrl": "https://land-book.com/websites/103775-the-data-and-ai-platform-for-modern-finance-spade",
+      "shotUrl": "https://cdn.land-book.com/image/0x0:1440x2160/1200x0/website/103775/86e3982a7fcf2b38-screenshot.webp?signature=60a3bcb75b3c34f72db62605760bdb1ac2f15fcee319b27099cb84640d4e985f",
+      "faviconUrl": "https://spade.com/favicon.ico"
     },
     {
-      "url": "https://aitormurillo.com",
-      "urlKey": "aitormurillo.com",
-      "host": "aitormurillo.com",
-      "title": "Aitor Murillo",
+      "url": "https://leslie.world",
+      "urlKey": "leslie.world",
+      "host": "leslie.world",
+      "title": "Leslie World",
       "description": "",
       "source": "minimal.gallery",
       "sourceUrl": "https://minimal.gallery/websites/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/11/aitormurillo.com_-900x500.jpg",
-      "faviconUrl": "https://aitormurillo.com/favicon.ico"
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/leslie.world_-900x500.jpg",
+      "faviconUrl": "https://leslie.world/favicon.ico"
     },
     {
       "url": "https://www.onceagain.au",
@@ -398,6 +431,17 @@
       "faviconUrl": "https://www.onceagain.au/favicon.ico"
     },
     {
+      "url": "https://aitormurillo.com",
+      "urlKey": "aitormurillo.com",
+      "host": "aitormurillo.com",
+      "title": "Aitor Murillo",
+      "description": "",
+      "source": "minimal.gallery",
+      "sourceUrl": "https://minimal.gallery/websites/",
+      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/11/aitormurillo.com_-900x500.jpg",
+      "faviconUrl": "https://aitormurillo.com/favicon.ico"
+    },
+    {
       "url": "https://ffforum.site",
       "urlKey": "ffforum.site",
       "host": "ffforum.site",
@@ -407,17 +451,6 @@
       "sourceUrl": "https://minimal.gallery/websites/",
       "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/11/ffforum.site_-900x500.jpg",
       "faviconUrl": "https://ffforum.site/favicon.ico"
-    },
-    {
-      "url": "https://www.danielyesung.com",
-      "urlKey": "danielyesung.com",
-      "host": "danielyesung.com",
-      "title": "Daniel In",
-      "description": "Explore Daniel In’s portfolio through Seoul, Seattle, Austin and New York. The site resembles a polished isometric game, combining detailed 3D environments, interactive project markers, sound effects and playful map controls. Catch the pizza rat on our skateboard! Full Review",
-      "source": "onepagelove.com",
-      "sourceUrl": "https://onepagelove.com/daniel-in",
-      "shotUrl": "https://assets.onepagelove.com/cdn-cgi/image/width=1200,height=1200,fit=cover,gravity=top,format=jpg,quality=85/wp-content/uploads/2026/11/opl-screenshot-daniel-c2b7-1796049749099-desktop.jpg",
-      "faviconUrl": "https://www.danielyesung.com/favicon.ico"
     },
     {
       "url": "https://oblikworks.com",
@@ -514,7 +547,7 @@
       "title": "LORD",
       "description": "",
       "source": "minimal.gallery",
-      "sourceUrl": "https://minimal.gallery/websites/",
+      "sourceUrl": "https://minimal.gallery/websites/page/2/",
       "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/callmelord.com_-900x500.jpg",
       "faviconUrl": "https://www.callmelord.com/favicon.ico"
     },
@@ -525,7 +558,7 @@
       "title": "The Black Dial",
       "description": "",
       "source": "minimal.gallery",
-      "sourceUrl": "https://minimal.gallery/websites/",
+      "sourceUrl": "https://minimal.gallery/websites/page/2/",
       "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/theblackdial.com_-900x500.jpg",
       "faviconUrl": "http://theblackdial.com/favicon.ico"
     },
@@ -627,39 +660,6 @@
       "sourceUrl": "https://minimal.gallery/websites/page/2/",
       "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/10/teriksandersstudio.com_-900x500.jpg",
       "faviconUrl": "https://teriksandersstudio.com/favicon.ico"
-    },
-    {
-      "url": "https://dontmatter.eu",
-      "urlKey": "dontmatter.eu",
-      "host": "dontmatter.eu",
-      "title": "DontMatter",
-      "description": "",
-      "source": "minimal.gallery",
-      "sourceUrl": "https://minimal.gallery/websites/page/2/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/09/dontmatter.eu_-900x500.jpg",
-      "faviconUrl": "https://dontmatter.eu/favicon.ico"
-    },
-    {
-      "url": "https://www.zacharyallott.com",
-      "urlKey": "zacharyallott.com",
-      "host": "zacharyallott.com",
-      "title": "Zachary Allott",
-      "description": "",
-      "source": "minimal.gallery",
-      "sourceUrl": "https://minimal.gallery/websites/page/2/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/11/zacharyallott.com_-900x500.jpg",
-      "faviconUrl": "https://www.zacharyallott.com/favicon.ico"
-    },
-    {
-      "url": "https://12ft.studio/lab/",
-      "urlKey": "12ft.studio/lab",
-      "host": "12ft.studio",
-      "title": "12ft Lab",
-      "description": "",
-      "source": "minimal.gallery",
-      "sourceUrl": "https://minimal.gallery/websites/page/2/",
-      "shotUrl": "https://21ef0880.delivery.rocketcdn.me/wp-content/uploads/2026/11/12ft.studio-900x500.jpg",
-      "faviconUrl": "https://12ft.studio/favicon.ico"
     }
   ]
 }
